@@ -1,0 +1,236 @@
+import random
+import datetime
+import re
+
+class Chatbot:
+    def __init__(self):
+        self.user_name = None
+        self.conversation_count = 0
+        self.mood = "happy"
+        
+    def get_greeting(self):
+        """Generate greeting responses"""
+        responses = [
+            "Hello! 👋",
+            "Hi there! Nice to meet you!",
+            "Hey! What's up? 😊",
+            "Greetings! How can I help?",
+            "Hi! I'm here to chat! 💬"
+        ]
+        return random.choice(responses)
+    
+    def get_how_are_you(self):
+        """Generate 'how are you' responses"""
+        responses = [
+            "I'm doing great! 😊 Thanks for asking!",
+            "All good here! Ready to help you! 🎯",
+            "I'm just code, but I'm feeling fantastic! 😄",
+            "Fantastic! How about you?",
+            "I'm operating at 100%! ⚡"
+        ]
+        return random.choice(responses)
+    
+    def get_time_info(self):
+        """Get current time"""
+        now = datetime.datetime.now()
+        time_str = now.strftime("%I:%M %p")
+        day = now.strftime("%A")
+        return f"It's {time_str} on {day}! 🕐"
+    
+    def get_date_info(self):
+        """Get current date"""
+        now = datetime.datetime.now()
+        date_str = now.strftime("%B %d, %Y")
+        return f"Today is {date_str}! 📅"
+    
+    def tell_joke(self):
+        """Tell a joke"""
+        jokes = [
+            "Why don't scientists trust atoms? Because they make up everything! 😄",
+            "I told my computer I needed a break, and now it won't stop sending me Kit-Kat ads! 🍫",
+            "Why did the scarecrow win an award? He was outstanding in his field! 🌾",
+            "What do you call a fake noodle? An impasta! 🍝",
+            "Why don't eggs tell jokes? They'd crack each other up! 🥚"
+        ]
+        return random.choice(jokes)
+    
+    def tell_fact(self):
+        """Tell an interesting fact"""
+        facts = [
+            "Did you know? Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old! 🍯",
+            "Did you know? A group of flamingos is called a 'flamboyance'! 🦩",
+            "Did you know? Octopuses have three hearts! 🐙",
+            "Did you know? Bananas are berries, but strawberries aren't! 🍌",
+            "Did you know? The Eiffel Tower can be 15cm taller in the summer! 🗼"
+        ]
+        return random.choice(facts)
+    
+    def calculate_math(self, user_input):
+        """Simple math calculator"""
+        # Extract math expression (basic validation)
+        match = re.search(r'[\d\+\-\*\/\.\s]+', user_input)
+        if match:
+            try:
+                expression = match.group(0)
+                result = eval(expression)
+                return f"The answer is {result}! 🧮"
+            except:
+                return "Oops! I couldn't calculate that. Try something like '5 + 3' or '10 * 2'. 🧮"
+        return "I need a math expression! Try '5 + 3' or '10 - 2'. 🧮"
+    
+    def get_weather_mock(self):
+        """Mock weather response"""
+        weather_options = [
+            "It's sunny and beautiful! ☀️",
+            "Looks like it might rain later 🌧️",
+            "Perfect weather for a walk! 🌤️",
+            "A bit cloudy, but still nice! ☁️",
+            "Quite chilly out there! 🥶"
+        ]
+        return random.choice(weather_options)
+    
+    def store_user_name(self, user_input):
+        """Extract and store user's name"""
+        patterns = [
+            r"my name is (\w+)",
+            r"i'?m (\w+)",
+            r"call me (\w+)",
+            r"it'?s (\w+)"
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, user_input)
+            if match:
+                self.user_name = match.group(1).capitalize()
+                return f"Nice to meet you, {self.user_name}! 😊 I'll remember that!"
+        return "I'm not sure I got your name. Could you say it differently? (e.g., 'My name is John')"
+    
+    def get_name_response(self):
+        """Respond to name inquiries"""
+        return "I'm ChatBot, your friendly AI assistant! 🤖 What's your name?"
+    
+    def show_help(self):
+        """Show available commands"""
+        help_text = """
+┌─────────────────────────────────────┐
+│   📚 Available Commands 📚          │
+├─────────────────────────────────────┤
+│ • hi, hello, hey        → Greet me  │
+│ • how are you?          → My status │
+│ • what's your name?     → My name   │
+│ • tell me a joke        → Hear joke │
+│ • tell me a fact        → Fun fact  │
+│ • what time is it?      → Show time │
+│ • what's the date?      → Show date │
+│ • my name is...         → Tell name │
+│ • what's the weather?   → Weather   │
+│ • calculate [math]      → Math help │
+│ • help                  → This menu │
+│ • bye, exit, quit       → Goodbye   │
+└─────────────────────────────────────┘
+        """
+        return help_text
+    
+    def get_default_response(self):
+        """Default response for unknown input"""
+        responses = [
+            "Hmm, I'm not sure about that 🤔",
+            "Can you say that differently?",
+            "That's interesting! Tell me more.",
+            "I don't quite understand. Try 'help' for commands!",
+            "Interesting! 🤨"
+        ]
+        return random.choice(responses)
+    
+    def process_input(self, user_input):
+        """Process user input and generate response"""
+        self.conversation_count += 1
+        
+        # Exit commands
+        if user_input in ["bye", "goodbye", "exit", "quit"]:
+            if self.user_name:
+                return f"Goodbye, {self.user_name}! It was great talking to you! 👋"
+            return "Goodbye! Thanks for chatting! 👋"
+        
+        # Greetings
+        elif user_input in ["hi", "hello", "hey", "halo"]:
+            return self.get_greeting()
+        
+        # How are you
+        elif "how are you" in user_input or "how are u" in user_input:
+            return self.get_how_are_you()
+        
+        # Name inquiries
+        elif "your name" in user_input or "what are you called" in user_input:
+            return self.get_name_response()
+        
+        # User tells their name
+        elif any(phrase in user_input for phrase in ["my name is", "i'm ", "call me", "it's "]):
+            return self.store_user_name(user_input)
+        
+        # Time
+        elif "what time" in user_input or "current time" in user_input:
+            return self.get_time_info()
+        
+        # Date
+        elif "what" in user_input and ("date" in user_input or "day" in user_input):
+            return self.get_date_info()
+        
+        # Jokes
+        elif "joke" in user_input or "make me laugh" in user_input:
+            return self.tell_joke()
+        
+        # Facts
+        elif "fact" in user_input or "tell me something" in user_input:
+            return self.tell_fact()
+        
+        # Weather
+        elif "weather" in user_input:
+            return self.get_weather_mock()
+        
+        # Math
+        elif "calculate" in user_input or "math" in user_input or any(char in user_input for char in ['+', '-', '*', '/']):
+            return self.calculate_math(user_input)
+        
+        # Help
+        elif user_input == "help" or user_input == "?":
+            return self.show_help()
+        
+        # Thanks
+        elif any(word in user_input for word in ["thanks", "thank you", "appreciate"]):
+            return "You're welcome! 😊 Happy to help!"
+        
+        # Default
+        else:
+            return self.get_default_response()
+    
+    def run(self):
+        """Main chatbot loop"""
+        print("\n" + "="*50)
+        print("🤖 Welcome to ChatBot! 🤖")
+        print("="*50)
+        print("Type 'help' to see all available commands!\n")
+        
+        while True:
+            try:
+                user = input("You: ").strip().lower()
+                
+                if not user:
+                    continue
+                
+                response = self.process_input(user)
+                print(f"🤖 ChatBot: {response}\n")
+                
+                # Exit after bye
+                if user in ["bye", "goodbye", "exit", "quit"]:
+                    break
+                    
+            except KeyboardInterrupt:
+                print("\n🤖 ChatBot: Goodbye! 👋")
+                break
+            except Exception as e:
+                print(f"🤖 ChatBot: Oops! Something went wrong: {e}")
+
+# Run chatbot
+if __name__ == "__main__":
+    bot = Chatbot()
+    bot.run()
